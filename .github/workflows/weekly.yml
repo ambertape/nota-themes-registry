@@ -1,0 +1,19 @@
+# Weekly: a new Nota release can add colour tokens. Check every theme still matches the
+# released catalogue, so the themes that need a new colour are found before users notice.
+name: weekly
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate themes against the released Nota
+        run: python3 scripts/registry.py validate
